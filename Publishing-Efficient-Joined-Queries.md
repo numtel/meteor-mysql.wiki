@@ -1,6 +1,34 @@
 In `numtel:mysql` version 0.1.0, the interface has been updated to allow for publishing of joined queries that update efficiently.
 
-Writing triggers for a joined query may require extra supporting queries to ensure that the query is not refreshed more times than necessary.
+Suppose that you were trying to publish the following parameterized query: (Example SQL data is listed at the end of this page)
+
+```sql
+SELECT
+  students.name AS student_name,
+  students.id AS student_id,
+  assignments.name,
+  assignments.value,
+  scores.score
+FROM
+  scores
+INNER JOIN assignments ON
+  (assignments.id = scores.assignment_id)
+INNER JOIN students ON
+  (students.id = scores.student_id)
+WHERE
+  assignments.class_id = ?;
+```
+
+The result set of this query will need to be refreshed when:
+
+* An `assignments` row changes that matches the `class_id` given
+* Any `students` row included in the results changes (in case the `name` changes)
+* Or any `scores` row changes that matches an `assignments` row with the correct `class_id`
+
+
+In order to write triggers for this joined query requires an extra supporting query to load all of the `assignments` rows that match the selected `class_id`.
+
+The following code listing provides a complete `Meteor.publish` function for this query:
 
 ```javascript
 Meteor.publish('myClassScores', function(classId) {
