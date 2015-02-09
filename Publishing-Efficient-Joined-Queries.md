@@ -63,7 +63,7 @@ Meteor.publish('myClassScores', function(classId) {
     {
       table: 'students',
       condition: function(row, newRow) {
-        // Check if the assignment_id of this row matches cache value set
+        // Check if the id of this row matches cache value set
         return studentIds.indexOf(row.id) !== -1 ||
           (newRow && studentIds.indexOf(newRow.id) !== -1)
       }
