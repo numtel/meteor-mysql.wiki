@@ -30,6 +30,7 @@ In order to write triggers for this joined query, an extra supporting query to l
 
 The following code listing provides a complete `Meteor.publish` function for this query:
 
+> ECMAScript 6 'template strings' are used in the following example to make writing SQL queries in Javascript code much easier. [Read more about ES6 template strings](https://babeljs.io/docs/learn-es6/#template-strings) or check out [the `grigio:babel` package](https://github.com/grigio/meteor-babel/) for using ES6 with Meteor...
 
 ```javascript
 Meteor.publish('myClassScores', function(classId) {
