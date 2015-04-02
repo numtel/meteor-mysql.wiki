@@ -30,7 +30,6 @@ In order to write triggers for this joined query, an extra supporting query to l
 
 The following code listing provides a complete `Meteor.publish` function for this query:
 
-> ECMAScript 6 'template strings' are used in the following example to make writing SQL queries in Javascript code much easier. Read more about [ES6 template strings](http://6to5.org/docs/learn-es6/#template-strings) or check out [sharlon:6to5](https://atmospherejs.com/sharlon/6to5) for using ES6 with Meteor...
 
 ```javascript
 Meteor.publish('myClassScores', function(classId) {
@@ -110,7 +109,7 @@ Meteor.publish('myClassScores', function(classId) {
 
   classScores.on('update', function(results) {
     // Update student_id cache
-    studentIds = results.map(row => row.student_id);
+    studentIds = results.map(function(row) { return row.student_id });
   });
 
   return classScores;
