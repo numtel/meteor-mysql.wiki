@@ -1,5 +1,3 @@
-In `numtel:mysql` version 0.1.0, the interface has been updated to allow for publishing of joined queries that update efficiently.
-
 Suppose that you were trying to publish the following parameterized query: (Example SQL data is listed at the end of this page)
 
 ```sql
@@ -57,7 +55,7 @@ Meteor.publish('myClassScores', function(classId) {
     } ]
   );
   // Update cache on new data
-  classAssignments.on('update', function(results) {
+  classAssignments.on('update', function(diff, results) {
     assignmentIds = results.map(function(row) { return row.id });
   });
 
@@ -108,7 +106,7 @@ Meteor.publish('myClassScores', function(classId) {
     }
   ]);
 
-  classScores.on('update', function(results) {
+  classScores.on('update', function(diff, results) {
     // Update student_id cache
     studentIds = results.map(function(row) { return row.student_id });
   });
